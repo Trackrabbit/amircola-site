@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Re-Entry Resources | AmirCola New Beginnings LLC - Ellenwood, GA</title>
-  <meta name="description" content="Searchable directory of re-entry resources in Ellenwood, DeKalb County, and Clayton County, GA—including employment (Adecco Staffing), transportation, legal aid, healthcare, education, and basic needs." />
-  <meta name="keywords" content="re-entry resources Ellenwood GA, second chance jobs Georgia, Adecco Staffing, DeKalb County re-entry, Clayton County re-entry, transitional housing support" />
+  <meta name="description" content="Searchable directory of re-entry resources in Ellenwood, DeKalb County, and Clayton County, GA—including employment (Adecco Staffing, CEO Atlanta), housing coordination, transportation, legal aid, healthcare, education, and basic needs." />
+  <meta name="keywords" content="re-entry resources Ellenwood GA, second chance jobs Georgia, Adecco Staffing, CEO Atlanta, DeKalb County re-entry, Clayton County re-entry, transitional housing support" />
   <meta name="robots" content="index, follow" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,6 +87,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .category-tag {
@@ -122,6 +123,13 @@
     .resource-card p {
       font-size: 0.92rem;
       color: var(--text-muted);
+    }
+
+    .resource-card .resource-detail {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      margin-top: 0.55rem;
+      line-height: 1.45;
     }
 
     .resource-card ul {
@@ -203,7 +211,7 @@
         <div class="section-header" style="margin-bottom: 0;">
           <span class="eyebrow">Community Support</span>
           <h2>Re-Entry Resources Directory</h2>
-          <p>Practical tools, job leads, transportation, legal assistance, and local support services to help residents thrive in Ellenwood and Metro Atlanta.</p>
+          <p>Practical tools, job leads, housing coordination, transportation, legal assistance, and local support services to help residents thrive in Ellenwood and Metro Atlanta.</p>
         </div>
       </div>
     </section>
@@ -216,16 +224,17 @@
         <div class="resource-controls">
           <div class="search-row">
             <label for="resource-search" style="display:block; font-size:0.85rem; font-weight:600; color:var(--navy); margin-bottom:0.4rem;">Search Resources</label>
-            <input type="search" id="resource-search" class="form-control" placeholder="Search by keyword (e.g., Adecco, jobs, ID, MARTA, GED, food)..." />
+            <input type="search" id="resource-search" class="form-control" placeholder="Search by keyword (e.g., Adecco, CEO, DeKalb, Clayton, jobs, ID, MARTA, GED, food)..." />
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter resources by category">
             <button type="button" class="filter-btn active" data-category="all">All Resources</button>
             <button type="button" class="filter-btn" data-category="employment">Employment</button>
+            <button type="button" class="filter-btn" data-category="housing">Housing &amp; Coordinated Entry</button>
             <button type="button" class="filter-btn" data-category="transportation">Transportation</button>
             <button type="button" class="filter-btn" data-category="legal">Legal &amp; ID</button>
             <button type="button" class="filter-btn" data-category="health">Health &amp; Recovery</button>
-            <button type="button" class="filter-btn" data-category="education">Education &amp; Skills</button>
+            <button type="button" class="filter-btn" data-category="education">Education &amp; Training</button>
             <button type="button" class="filter-btn" data-category="basic-needs">Food &amp; Basic Needs</button>
           </div>
         </div>
@@ -233,7 +242,7 @@
         <!-- Resource Cards Grid -->
         <div class="grid-3" id="resource-grid">
 
-          <!-- 1. Featured: Job Search Tips -->
+          <!-- Employment: Job Search Tips -->
           <article class="resource-card" data-category="employment">
             <div>
               <div class="resource-meta">
@@ -250,7 +259,7 @@
             <span style="font-size:0.82rem; font-weight:600; color:#8f6b00;">Tip: Start with staffing agencies below</span>
           </article>
 
-          <!-- 2. Featured: Adecco Staffing -->
+          <!-- Employment: Adecco Staffing (Featured) -->
           <article class="resource-card featured" data-category="employment">
             <div>
               <div class="resource-meta">
@@ -268,7 +277,69 @@
             <a href="https://www.adeccousa.com" class="resource-link" target="_blank" rel="noopener noreferrer">Visit AdeccoUSA.com &rarr;</a>
           </article>
 
-          <!-- 3. Georgia Department of Labor -->
+          <!-- Employment: CEO Atlanta -->
+          <article class="resource-card" data-category="employment">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Employment</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Center for Employment Opportunities (CEO Atlanta)</h3>
+              <p style="margin-top:0.4rem;">Immediate paid work, job-readiness training, and career placement specifically for people returning home from incarceration.</p>
+              <p class="resource-detail"><strong>Address:</strong> 261 Joseph E. Lowery Blvd, Atlanta, GA 30314<br><strong>Phone:</strong> (404) 689-6579</p>
+            </div>
+            <a href="https://www.ceoworks.org/locations/atlanta" class="resource-link" target="_blank" rel="noopener noreferrer">Visit ceoworks.org &rarr;</a>
+          </article>
+
+          <!-- Employment: Project Restart ATL -->
+          <article class="resource-card" data-category="employment">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Employment</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Project Restart ATL</h3>
+              <p style="margin-top:0.4rem;">12-week community cohort program (ages 18+ with a criminal record in Metro Atlanta) covering financial education, mentorship, professional development, and entrepreneurship, plus reentry navigator support.</p>
+            </div>
+            <a href="https://www.projectrestartatl.org" class="resource-link" target="_blank" rel="noopener noreferrer">Visit projectrestartatl.org &rarr;</a>
+          </article>
+
+          <!-- Employment: Goodwill of North Georgia -->
+          <article class="resource-card" data-category="employment">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Employment</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Goodwill of North Georgia Career Centers</h3>
+              <p style="margin-top:0.4rem;">Free career coaching, resume help, computer access, and job-training programs across multiple Metro Atlanta locations accessible via MARTA.</p>
+            </div>
+            <a href="https://goodwillng.org" class="resource-link" target="_blank" rel="noopener noreferrer">Visit goodwillng.org &rarr;</a>
+          </article>
+
+          <!-- Employment: Georgia Works! -->
+          <article class="resource-card" data-category="employment">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Employment</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Georgia Works! (Atlanta)</h3>
+              <p style="margin-top:0.4rem;">Residential transitional work and training program for men experiencing chronic homelessness (drug- and alcohol-free program).</p>
+              <p class="resource-detail"><strong>Address:</strong> 250 Auburn Ave, Atlanta, GA 30303<br><strong>Phone:</strong> (404) 215-6612</p>
+            </div>
+            <a href="tel:+14042156612" class="resource-link">Call (404) 215-6612 &rarr;</a>
+          </article>
+
+          <!-- Employment: PeopleReady -->
+          <article class="resource-card" data-category="employment">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Employment</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">PeopleReady (Atlanta Branches)</h3>
+              <p style="margin-top:0.4rem;">Day-labor and staffing agency with flexible shifts and quick onboarding for warehouse, construction, and hospitality roles across Metro Atlanta.</p>
+            </div>
+            <a href="https://www.peopleready.com" class="resource-link" target="_blank" rel="noopener noreferrer">Visit peopleready.com &rarr;</a>
+          </article>
+
+          <!-- Employment: Georgia Department of Labor -->
           <article class="resource-card" data-category="employment">
             <div>
               <div class="resource-meta">
@@ -280,7 +351,58 @@
             <a href="https://dol.georgia.gov" class="resource-link" target="_blank" rel="noopener noreferrer">Visit dol.georgia.gov &rarr;</a>
           </article>
 
-          <!-- 4. MARTA Transit -->
+          <!-- Housing: Georgia Reentry Partnership Housing (RPH) -->
+          <article class="resource-card" data-category="housing">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Housing &amp; Coordinated Entry</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Georgia Reentry Partnership Housing (RPH)</h3>
+              <p style="margin-top:0.4rem;">Georgia DCA program providing housing for qualified individuals under Georgia Department of Community Supervision (DCS) parole or probation without a valid residence plan.</p>
+              <p class="resource-detail"><strong>Phone:</strong> (404) 679-4840<br><strong>Email:</strong> RPH@dca.ga.gov</p>
+            </div>
+            <a href="mailto:RPH@dca.ga.gov" class="resource-link">Email RPH@dca.ga.gov &rarr;</a>
+          </article>
+
+          <!-- Housing: DeKalb County Coordinated Entry -->
+          <article class="resource-card" data-category="housing">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Housing &amp; Coordinated Entry</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">DeKalb County Coordinated Entry</h3>
+              <p style="margin-top:0.4rem;">Main intake line connecting DeKalb residents to housing navigation, rapid rehousing, and supportive services (Mon&ndash;Fri, 9:00 AM&ndash;5:00 PM).</p>
+              <p class="resource-detail"><strong>Phone:</strong> (404) 687-3500</p>
+            </div>
+            <a href="tel:+14046873500" class="resource-link">Call (404) 687-3500 &rarr;</a>
+          </article>
+
+          <!-- Housing: A Home For Everyone In DeKalb -->
+          <article class="resource-card" data-category="housing">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Housing &amp; Coordinated Entry</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">A Home For Everyone In DeKalb</h3>
+              <p style="margin-top:0.4rem;">Assists individuals with steady income in covering start-up costs for shared housing or apartments (limited first-come, first-served funds).</p>
+              <p class="resource-detail"><strong>Phone:</strong> (678) 203-4563</p>
+            </div>
+            <a href="https://ahomeforeveryoneindekalb.org" class="resource-link" target="_blank" rel="noopener noreferrer">Visit ahomeforeveryoneindekalb.org &rarr;</a>
+          </article>
+
+          <!-- Housing: Clayton County Coordinated Entry -->
+          <article class="resource-card" data-category="housing">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Housing &amp; Coordinated Entry</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Clayton County Coordinated Entry (Hearts to Nourish Hope)</h3>
+              <p style="margin-top:0.4rem;">Assesses housing needs and connects Clayton County residents to emergency shelter referrals, stabilization programs, and housing orientation.</p>
+            </div>
+            <a href="https://claytoncountycoe.org" class="resource-link" target="_blank" rel="noopener noreferrer">Visit claytoncountycoe.org &rarr;</a>
+          </article>
+
+          <!-- Transportation: MARTA Transit -->
           <article class="resource-card" data-category="transportation">
             <div>
               <div class="resource-meta">
@@ -292,7 +414,7 @@
             <a href="https://www.itsmarta.com" class="resource-link" target="_blank" rel="noopener noreferrer">Visit itsmarta.com &rarr;</a>
           </article>
 
-          <!-- 5. Georgia DDS (ID & Driver's License) -->
+          <!-- Legal: Georgia DDS -->
           <article class="resource-card" data-category="legal">
             <div>
               <div class="resource-meta">
@@ -304,7 +426,7 @@
             <a href="https://dds.georgia.gov" class="resource-link" target="_blank" rel="noopener noreferrer">Visit dds.georgia.gov &rarr;</a>
           </article>
 
-          <!-- 6. Legal Aid -->
+          <!-- Legal: Georgia Legal Aid -->
           <article class="resource-card" data-category="legal">
             <div>
               <div class="resource-meta">
@@ -316,7 +438,7 @@
             <a href="https://www.georgialegalaid.org" class="resource-link" target="_blank" rel="noopener noreferrer">Visit georgialegalaid.org &rarr;</a>
           </article>
 
-          <!-- 7. Georgia Crisis & Access Line / Health -->
+          <!-- Health: Georgia Crisis & Access Line -->
           <article class="resource-card" data-category="health">
             <div>
               <div class="resource-meta">
@@ -328,11 +450,50 @@
             <a href="https://www.mygcal.com" class="resource-link" target="_blank" rel="noopener noreferrer">Visit mygcal.com &rarr;</a>
           </article>
 
-          <!-- 8. Education & GED -->
+          <!-- Education & Training: Urban League of Greater Atlanta -->
           <article class="resource-card" data-category="education">
             <div>
               <div class="resource-meta">
-                <span class="category-tag">Education &amp; Skills</span>
+                <span class="category-tag">Education &amp; Training</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Urban League of Greater Atlanta</h3>
+              <p style="margin-top:0.4rem;">Workforce training, financial literacy, and re-entry support services for Metro Atlanta residents.</p>
+              <p class="resource-detail"><strong>Address:</strong> 230 Peachtree St NE, Suite 2600, Atlanta, GA 30303<br><strong>Phone:</strong> (404) 659-1150</p>
+            </div>
+            <a href="tel:+14046591150" class="resource-link">Call (404) 659-1150 &rarr;</a>
+          </article>
+
+          <!-- Education & Training: Atlanta Center for Self Sufficiency -->
+          <article class="resource-card" data-category="education">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Education &amp; Training</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">Atlanta Center for Self Sufficiency</h3>
+              <p style="margin-top:0.4rem;">Job readiness workshops and life-stability programs helping individuals build long-term independence.</p>
+              <p class="resource-detail"><strong>Address:</strong> 18 William Holmes Borders Sr. Dr, Atlanta, GA 30312<br><strong>Phone:</strong> (404) 874-8001</p>
+            </div>
+            <a href="tel:+14048748001" class="resource-link">Call (404) 874-8001 &rarr;</a>
+          </article>
+
+          <!-- Education & Training: WorkSource Atlanta / DeKalb -->
+          <article class="resource-card" data-category="education">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Education &amp; Training</span>
+              </div>
+              <h3 style="margin-top:0.65rem;">WorkSource Atlanta / DeKalb Workforce Development</h3>
+              <p style="margin-top:0.4rem;">WIOA-funded job training, industry certifications, and employment placement for eligible residents.</p>
+              <p class="resource-detail"><strong>DeKalb Office:</strong> 774 Jordan Lane, Bldg 4, Decatur, GA 30033</p>
+            </div>
+            <a href="https://www.worksourcedekalb.org" class="resource-link" target="_blank" rel="noopener noreferrer">Visit worksourcedekalb.org &rarr;</a>
+          </article>
+
+          <!-- Education & Training: Technical College System of Georgia -->
+          <article class="resource-card" data-category="education">
+            <div>
+              <div class="resource-meta">
+                <span class="category-tag">Education &amp; Training</span>
               </div>
               <h3 style="margin-top:0.65rem;">Technical College System of Georgia</h3>
               <p style="margin-top:0.4rem;">Low-cost and tuition-free GED preparation, adult education classes, and high-demand trade certifications across Metro Atlanta.</p>
@@ -340,7 +501,7 @@
             <a href="https://www.tcsg.edu" class="resource-link" target="_blank" rel="noopener noreferrer">Visit tcsg.edu &rarr;</a>
           </article>
 
-          <!-- 9. Food & Basic Needs -->
+          <!-- Food & Basic Needs: Atlanta Community Food Bank -->
           <article class="resource-card" data-category="basic-needs">
             <div>
               <div class="resource-meta">
