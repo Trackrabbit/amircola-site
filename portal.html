@@ -3,14 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resident Portal &amp; Payments | AmirCola New Beginnings LLC</title>
-  <meta name="description" content="Resident login, house guidelines, and payment options (Zelle, Cash App, Chime) for AmirCola New Beginnings LLC residents in Ellenwood, GA." />
+  <title>Resident Portal, Guidelines &amp; Payments | AmirCola New Beginnings LLC</title>
+  <meta name="description" content="Resident login, Community Guidelines (005), Membership Agreement terms (006), Rent-Reduction Program (007), and payment options (Zelle, Cash App, Chime) for AmirCola New Beginnings LLC." />
   <meta name="robots" content="noindex, follow" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Page-specific layout helpers for Portal Tabs, Guidelines, and Agreement cards -->
+  <style>
+    .portal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .portal-tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.8rem 1.25rem;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .portal-tab-btn:hover {
+      color: var(--navy);
+    }
+
+    .portal-tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+
+    .portal-tab-panel {
+      display: none;
+    }
+
+    .portal-tab-panel.active {
+      display: block;
+    }
+
+    .guideline-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guideline-card.strict {
+      border-top-color: var(--danger);
+    }
+
+    .guideline-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .guideline-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .guideline-card ul li {
+      margin-bottom: 0.45rem;
+    }
+
+    .promo-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, #1f2937 100%);
+      color: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .promo-banner .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-banner h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .promo-banner p {
+      color: #e5e7eb;
+      font-size: 0.98rem;
+      max-width: 780px;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .term-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.94rem;
+    }
+
+    .term-row:last-child {
+      border-bottom: none;
+    }
+
+    .term-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .term-value {
+      color: var(--navy);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pdf-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .terms-grid {
+        grid-template-columns: 1fr;
+      }
+      .portal-tab-btn {
+        font-size: 0.85rem;
+        padding: 0.65rem 0.85rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -47,118 +198,254 @@
   </header>
 
   <main>
+    <!-- Page Header -->
     <section class="section section-navy" style="padding: 3.5rem 0;">
       <div class="container">
         <div class="section-header" style="margin-bottom: 0;">
           <span class="eyebrow">Current Residents</span>
-          <h2>Resident Portal &amp; Payments</h2>
-          <p>Sign in for resident updates and house guidelines, or use the quick-copy payment handles below.</p>
+          <h2>Resident Portal &amp; House Hub</h2>
+          <p>Access Community Guidelines, Membership Agreement terms, payment handles, and the Rent-Reduction Program.</p>
         </div>
       </div>
     </section>
 
-    <!-- Login Section -->
+    <!-- Tabbed Portal Content -->
     <section class="section section-cream">
       <div class="container">
-        <div class="grid-2" style="align-items: start;">
-          <div class="info-panel">
-            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem;">Resident Sign In</h3>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.92rem;">
-              <em>Demo preview:</em> Real password authentication will be added when deployed to Namecheap (PHP + MySQL/SQLite).
+        <div class="portal-tabs" role="tablist" aria-label="Resident portal sections">
+          <button type="button" class="portal-tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">Sign In &amp; Overview</button>
+          <button type="button" class="portal-tab-btn" role="tab" aria-selected="false" data-tab="tab-guidelines">Community Guidelines (005)</button>
+          <button type="button" class="portal-tab-btn" role="tab" aria-selected="false" data-tab="tab-agreement">Membership Agreement (006)</button>
+          <button type="button" class="portal-tab-btn" role="tab" aria-selected="false" data-tab="tab-payments">Payments &amp; Discounts (007)</button>
+        </div>
+
+        <!-- TAB 1: Sign In & Overview -->
+        <div id="tab-overview" class="portal-tab-panel active" role="tabpanel">
+          <div class="grid-2" style="align-items: start;">
+            <div class="info-panel">
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem;">Resident Sign In</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.92rem;">
+                <em>Demo staging mode:</em> Real password/PIN authentication will be connected when deployed to Namecheap.
+              </p>
+              <form data-demo-form data-success-msg="Signed in (Demo Mode). Resident dashboard will connect on Namecheap.">
+                <div class="form-group">
+                  <label for="resident-email">Email or Resident ID</label>
+                  <input type="text" id="resident-email" class="form-control" required placeholder="resident@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="resident-pin">Password / PIN</label>
+                  <input type="password" id="resident-pin" class="form-control" required placeholder="Enter password or PIN" />
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%;">Sign In</button>
+              </form>
+            </div>
+
+            <div class="info-panel">
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem;">Resident Quick Links &amp; Downloads</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">Download the official PDFs for your records:</p>
+              <ul class="check-list">
+                <li><strong>Quiet Hours:</strong> 10:00 PM &ndash; 6:00 AM daily</li>
+                <li><strong>Payment Due Date:</strong> 1st of the month by 5:00 PM</li>
+                <li><strong>Weekly Chores:</strong> Rotations posted weekly; all members participate</li>
+                <li><strong>House Meetings:</strong> Mandatory unless pre-approved by Program Director</li>
+              </ul>
+
+              <div class="pdf-bar">
+                <a href="docs/005-community-guidelines.pdf" class="btn btn-outline-navy btn-sm" download>PDF: Guidelines (005)</a>
+                <a href="docs/006-membership-agreement.pdf" class="btn btn-outline-navy btn-sm" download>PDF: Agreement (006)</a>
+                <a href="docs/007-payment-agreement.pdf" class="btn btn-outline-navy btn-sm" download>PDF: Payment Form (007)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Community Guidelines (Form 005) -->
+        <div id="tab-guidelines" class="portal-tab-panel" role="tabpanel">
+          <div class="grid-3">
+            <article class="guideline-card">
+              <h3>Cleanliness &amp; Chores</h3>
+              <ul>
+                <li>Clean all common areas, bathtubs, and appliances (coffee pots, air fryers) immediately after use.</li>
+                <li>Wipe down dining tables and kitchen counters after every meal.</li>
+                <li>Chore rotations are posted weekly; all members must participate.</li>
+                <li>Missing a chore requires swapping or covering another member's next task.</li>
+                <li>Communal items (toilet paper, cleaning supplies) are shared and split evenly.</li>
+              </ul>
+            </article>
+
+            <article class="guideline-card">
+              <h3>Common Areas</h3>
+              <ul>
+                <li>Label all personal food and pantry items.</li>
+                <li>Do not use another member's food or kitchen items without permission.</li>
+                <li>No sleeping on couches or in common areas—use your assigned bed/room only.</li>
+                <li>Be appropriately dressed in common areas at all times (shirts and bottoms required).</li>
+                <li>Share kitchen access respectfully.</li>
+              </ul>
+            </article>
+
+            <article class="guideline-card">
+              <h3>Bedrooms &amp; Bathrooms</h3>
+              <ul>
+                <li>Food in bedrooms must be in sealed containers; sweep/vacuum immediately after eating.</li>
+                <li>No incense, candles, or strong-odor/fire-hazard devices.</li>
+                <li>Do not paint, drill holes, enter another member's room, or use empty beds for storage.</li>
+                <li>Keep bathrooms clean; keep doors closed in use; do not use paper towels as toilet paper.</li>
+              </ul>
+            </article>
+
+            <article class="guideline-card">
+              <h3>Quiet Hours, Appliances &amp; Internet</h3>
+              <ul>
+                <li><strong>Quiet Hours:</strong> 10:00 PM &ndash; 6:00 AM.</li>
+                <li>Use laundry machines only on assigned laundry days; wash bedding weekly.</li>
+                <li>Report any appliance malfunctions to the Program Director immediately.</li>
+                <li>Illegal internet content is strictly prohibited.</li>
+                <li>VPN use on house Wi-Fi is not allowed.</li>
+              </ul>
+            </article>
+
+            <article class="guideline-card strict">
+              <h3>Strict Zero-Tolerance Policies</h3>
+              <ul>
+                <li><strong>Alcohol &amp; Drugs:</strong> Strictly prohibited. Immediate termination.</li>
+                <li><strong>No Guests:</strong> No guests or overnight guests on premises. Social workers require 48-hour prior approval and must stay in common areas.</li>
+                <li><strong>Cameras &amp; Thermostat:</strong> Tampering results in immediate termination.</li>
+                <li><strong>Conduct:</strong> No romantic or flirtatious behavior between members or with staff.</li>
+              </ul>
+            </article>
+
+            <article class="guideline-card">
+              <h3>Smoking, Meetings &amp; Security</h3>
+              <ul>
+                <li>Smoking/vaping is permitted only in the designated outdoor area at the back of the home. Dispose of butts properly.</li>
+                <li>Attendance at house meetings and events is mandatory unless pre-approved.</li>
+                <li>Do not allow unrecognized individuals into the home—call the Program Coordinator first.</li>
+                <li>Medications are for personal use only; never share prescriptions or OTC meds.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 3: Membership Agreement (Form 006) -->
+        <div id="tab-agreement" class="portal-tab-panel" role="tabpanel">
+          <div class="terms-grid">
+            <div class="info-panel">
+              <h3 style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--navy); margin-bottom: 1rem;">Contribution &amp; Fee Summary (Form 006)</h3>
+              <div class="term-row">
+                <span class="term-label">Agreement Type</span>
+                <span class="term-value">Month-to-Month Membership</span>
+              </div>
+              <div class="term-row">
+                <span class="term-label">Shared Monthly Contribution</span>
+                <span class="term-value">$800.00 / month</span>
+              </div>
+              <div class="term-row">
+                <span class="term-label">Utilities Contribution</span>
+                <span class="term-value">$50.00 / month</span>
+              </div>
+              <div class="term-row">
+                <span class="term-label">Move-In Admin Fee</span>
+                <span class="term-value">$350.00 (one-time)</span>
+              </div>
+              <div class="term-row">
+                <span class="term-label">Payment Due Date</span>
+                <span class="term-value">1st of Month by 5:00 PM</span>
+              </div>
+              <div class="term-row">
+                <span class="term-label">Payment Options</span>
+                <span class="term-value">Weekly, Bi-Weekly, or Monthly</span>
+              </div>
+              <div class="term-row">
+                <span class="term-label">Late Fee Policy</span>
+                <span class="term-value">10% on Day 6 + $10.00 / day</span>
+              </div>
+            </div>
+
+            <div class="info-panel">
+              <h3 style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--navy); margin-bottom: 1rem;">Key Program Policies</h3>
+              <ul class="check-list" style="margin-top: 0;">
+                <li><strong>Bed Reservation:</strong> Non-refundable program fee due within 48 hours of acceptance; bed held up to 15 days.</li>
+                <li><strong>30-Day Notice:</strong> Either party may end membership with 30 days' written notice. Contributions remain due during the notice period.</li>
+                <li><strong>Late Payments:</strong> 3 or more consecutive late payments may result in termination of residency.</li>
+                <li><strong>Hospitalization:</strong> If hospitalized and notification is not given within 3 days, program membership will be terminated.</li>
+                <li><strong>Inspections:</strong> Random room inspections and/or drug tests may be conducted to maintain safety and cleanliness.</li>
+                <li><strong>Refunds:</strong> Refunds are not issued for rule violations.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Payments & Rent-Reduction Program (Form 007) -->
+        <div id="tab-payments" class="portal-tab-panel" role="tabpanel">
+          <!-- Rent-Reduction Program Banner -->
+          <div class="promo-banner">
+            <span class="eyebrow">Special Program Option &bull; Form 007</span>
+            <h3>Rent-Reduction Program: Save Up to $400 / Month</h3>
+            <p>
+              Residents may opt into the Rent-Reduction Program for an up-front fee of <strong>$400.00</strong>. For each new tenant you recruit into the program, you receive a <strong>$100.00 monthly reduction</strong> off your rent—up to a maximum of <strong>$400.00 off per month</strong>. Reductions continue as long as the recruited tenant remains active in the program.
             </p>
-            <form data-demo-form data-success-msg="Signed in (Demo Mode). Resident dashboard will connect on Namecheap.">
-              <div class="form-group">
-                <label for="resident-email">Email or Username</label>
-                <input type="text" id="resident-email" class="form-control" required placeholder="resident@example.com" />
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 2.5rem;">
+            <div class="feature-card" style="text-align: center; align-items: center;">
+              <div class="feature-icon" aria-hidden="true">⚡</div>
+              <h3>Zelle</h3>
+              <p style="font-weight: 600; color: var(--navy);">payments@amircola.com</p>
+              <button type="button" class="btn btn-outline-navy btn-sm" data-copy="payments@amircola.com">Copy Zelle Email</button>
+            </div>
+
+            <div class="feature-card" style="text-align: center; align-items: center;">
+              <div class="feature-icon" aria-hidden="true">💲</div>
+              <h3>Cash App</h3>
+              <p style="font-weight: 600; color: var(--navy);">$AmirColaHousing</p>
+              <button type="button" class="btn btn-outline-navy btn-sm" data-copy="$AmirColaHousing">Copy $Cashtag</button>
+            </div>
+
+            <div class="feature-card" style="text-align: center; align-items: center;">
+              <div class="feature-icon" aria-hidden="true">🏦</div>
+              <h3>Chime</h3>
+              <p style="font-weight: 600; color: var(--navy);">$AmirCola</p>
+              <button type="button" class="btn btn-outline-navy btn-sm" data-copy="$AmirCola">Copy Chime Sign</button>
+            </div>
+          </div>
+
+          <div class="info-panel" style="max-width: 720px; margin: 0 auto;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--navy); margin-bottom: 0.5rem;">Submit Payment Confirmation</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.92rem;">After sending a payment via Zelle, Cash App, or Chime (or Cash/Money Order/ACH), log your confirmation details here.</p>
+            <form data-demo-form data-success-msg="Payment confirmation logged (Demo Mode).">
+              <div class="grid-2" style="gap: 1rem;">
+                <div class="form-group">
+                  <label for="pay-name">Resident Name *</label>
+                  <input type="text" id="pay-name" class="form-control" required placeholder="Full Name" />
+                </div>
+                <div class="form-group">
+                  <label for="pay-method">Payment Method *</label>
+                  <select id="pay-method" class="form-control" required>
+                    <option value="zelle">Zelle</option>
+                    <option value="cashapp">Cash App</option>
+                    <option value="chime">Chime</option>
+                    <option value="cash">Cash</option>
+                    <option value="money_order">Money Order</option>
+                    <option value="card">Card / ACH</option>
+                  </select>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="resident-pass">Password</label>
-                <input type="password" id="resident-pass" class="form-control" required placeholder="Enter password" />
+              <div class="grid-2" style="gap: 1rem;">
+                <div class="form-group">
+                  <label for="pay-amount">Amount ($) *</label>
+                  <input type="number" id="pay-amount" class="form-control" required placeholder="0.00" step="0.01" />
+                </div>
+                <div class="form-group">
+                  <label for="pay-ref">Confirmation / Reference #</label>
+                  <input type="text" id="pay-ref" class="form-control" placeholder="Transaction ID" />
+                </div>
               </div>
-              <button type="submit" class="btn btn-gold" style="width: 100%;">Sign In</button>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">Log Payment Confirmation</button>
             </form>
           </div>
-
-          <div class="info-panel">
-            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem;">House Guidelines &amp; Info</h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">
-              <em>[Placeholder]</em> Quick reminders for current residents at our Ellenwood home:
-            </p>
-            <ul class="check-list">
-              <li>Respect quiet hours and keep shared areas clean</li>
-              <li>Weekly house check-ins and accountability meetings</li>
-              <li>Report maintenance issues promptly to management</li>
-              <li>Include your full name in the memo of every payment</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Payments Section -->
-    <section class="section" id="payments">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Easy Payments</span>
-          <h2>Accepted Payment Methods</h2>
-          <p>Replace the placeholder tags below with your official AmirCola payment handles.</p>
         </div>
 
-        <div class="grid-3" style="margin-bottom: 2.5rem;">
-          <div class="feature-card" style="text-align: center; align-items: center;">
-            <div class="feature-icon" aria-hidden="true">⚡</div>
-            <h3>Zelle</h3>
-            <p style="font-weight: 600; color: var(--navy);">payments@amircola.com</p>
-            <button type="button" class="btn btn-outline-navy btn-sm" data-copy="payments@amircola.com">Copy Zelle Email</button>
-          </div>
-
-          <div class="feature-card" style="text-align: center; align-items: center;">
-            <div class="feature-icon" aria-hidden="true">💲</div>
-            <h3>Cash App</h3>
-            <p style="font-weight: 600; color: var(--navy);">$AmirColaHousing</p>
-            <button type="button" class="btn btn-outline-navy btn-sm" data-copy="$AmirColaHousing">Copy $Cashtag</button>
-          </div>
-
-          <div class="feature-card" style="text-align: center; align-items: center;">
-            <div class="feature-icon" aria-hidden="true">🏦</div>
-            <h3>Chime</h3>
-            <p style="font-weight: 600; color: var(--navy);">$AmirCola</p>
-            <button type="button" class="btn btn-outline-navy btn-sm" data-copy="$AmirCola">Copy Chime Sign</button>
-          </div>
-        </div>
-
-        <div class="info-panel" style="max-width: 720px; margin: 0 auto;">
-          <h3 style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--navy); margin-bottom: 0.5rem;">Submit Payment Confirmation</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.92rem;">After sending a payment via Zelle, Cash App, or Chime, log your confirmation details here.</p>
-          <form data-demo-form data-success-msg="Payment confirmation logged (Demo Mode).">
-            <div class="grid-2" style="gap: 1rem;">
-              <div class="form-group">
-                <label for="pay-name">Resident Name *</label>
-                <input type="text" id="pay-name" class="form-control" required placeholder="Full Name" />
-              </div>
-              <div class="form-group">
-                <label for="pay-method">Payment Method *</label>
-                <select id="pay-method" class="form-control" required>
-                  <option value="zelle">Zelle</option>
-                  <option value="cashapp">Cash App</option>
-                  <option value="chime">Chime</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2" style="gap: 1rem;">
-              <div class="form-group">
-                <label for="pay-amount">Amount ($) *</label>
-                <input type="number" id="pay-amount" class="form-control" required placeholder="0.00" step="0.01" />
-              </div>
-              <div class="form-group">
-                <label for="pay-ref">Confirmation / Reference #</label>
-                <input type="text" id="pay-ref" class="form-control" placeholder="Transaction ID" />
-              </div>
-            </div>
-            <button type="submit" class="btn btn-gold" style="width: 100%;">Log Payment Confirmation</button>
-          </form>
-        </div>
       </div>
     </section>
   </main>
@@ -204,5 +491,29 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // Portal tab switcher
+    function activatePortalTab(tabId) {
+      document.querySelectorAll('.portal-tab-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-tab') === tabId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch);
+      });
+      document.querySelectorAll('.portal-tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+    }
+
+    document.querySelectorAll('.portal-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activatePortalTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    // Automatically open the Payments tab if linked with #payments
+    if (window.location.hash === '#payments') {
+      activatePortalTab('tab-payments');
+    }
+  </script>
 </body>
 </html>

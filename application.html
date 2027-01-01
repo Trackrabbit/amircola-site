@@ -3,14 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Housing Application | AmirCola New Beginnings LLC - Ellenwood, GA</title>
-  <meta name="description" content="Apply online for re-entry and transitional housing in Ellenwood, GA, or download the printable PDF placement application from AmirCola New Beginnings LLC." />
+  <title>Housing Application &amp; Referral Packet | AmirCola New Beginnings LLC - Ellenwood, GA</title>
+  <meta name="description" content="Apply online for re-entry and transitional housing in Ellenwood, GA. Complete the Residential Profile Sheet, submit a Case Manager Referral, or download the full PDF intake packet." />
   <meta name="robots" content="index, follow" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Page-specific layout helpers for form sections, tabs, and PDF list -->
+  <style>
+    .app-layout {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .app-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0;
+    }
+
+    .app-tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .app-tab-btn:hover {
+      color: var(--navy);
+    }
+
+    .app-tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+
+    .app-tab-panel {
+      display: none;
+    }
+
+    .app-tab-panel.active {
+      display: block;
+    }
+
+    .form-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(245, 184, 0, 0.5);
+    }
+
+    .form-section-title:first-of-type {
+      margin-top: 0.5rem;
+    }
+
+    .radio-row,
+    .checkbox-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem 1rem;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"],
+    .check-label input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #d9a300;
+      cursor: pointer;
+    }
+
+    .consent-box {
+      background-color: var(--cream);
+      border: 1px solid rgba(245, 184, 0, 0.5);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .pdf-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .pdf-list li {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .pdf-list li:last-child {
+      border-bottom: none;
+    }
+
+    .pdf-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: color 0.2s ease;
+    }
+
+    .pdf-link:hover {
+      color: #b48600;
+    }
+
+    .pdf-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: var(--gold-soft);
+      color: #8f6b00;
+      border: 1px solid rgba(245, 184, 0, 0.45);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 992px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-tab-btn {
+        font-size: 0.85rem;
+        padding: 0.65rem 0.85rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -47,89 +207,415 @@
   </header>
 
   <main>
+    <!-- Page Header -->
     <section class="section section-navy" style="padding: 3.5rem 0;">
       <div class="container">
         <div class="section-header" style="margin-bottom: 0;">
-          <span class="eyebrow">Resident Intake</span>
-          <h2>Housing Application</h2>
-          <p>Submit your preliminary application online below, or download the printable PDF form to complete by hand.</p>
+          <span class="eyebrow">Resident Intake &amp; Referrals</span>
+          <h2>Housing Application Packet</h2>
+          <p>Complete the Resident Application or submit a Case Manager Referral online below—or download any of the printable PDF forms on the right.</p>
         </div>
       </div>
     </section>
 
+    <!-- Main Application & Sidebar -->
     <section class="section section-cream">
       <div class="container">
-        <div class="grid-2" style="align-items: start;">
-          <!-- Online Form -->
+        <div class="app-layout">
+
+          <!-- Left Column: Tabbed Forms -->
           <div class="info-panel">
-            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--navy); margin-bottom: 0.5rem;">Online Intake Form</h3>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.92rem;">
-              <em>Placeholder form:</em> Fields will be customized to match your exact PDF application once provided.
-            </p>
+            <div class="app-tabs" role="tablist" aria-label="Application form selector">
+              <button type="button" class="app-tab-btn active" role="tab" aria-selected="true" data-tab="resident-app">Resident Application (001–004)</button>
+              <button type="button" class="app-tab-btn" role="tab" aria-selected="false" data-tab="referral-form">Case Manager Referral (008)</button>
+            </div>
 
-            <form data-demo-form data-success-msg="Application received (Demo Mode). We will follow up shortly.">
-              <div class="form-group">
-                <label for="full-name">Full Name *</label>
-                <input type="text" id="full-name" name="full_name" class="form-control" required placeholder="First and Last Name" />
-              </div>
+            <!-- TAB 1: Resident Application (001 + 002 + 003 + 004) -->
+            <div id="resident-app" class="app-tab-panel active" role="tabpanel">
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                <em>Demo staging mode:</em> Online form submissions are simulated while hosted on GitHub Pages. Email/database delivery will be connected on Namecheap.
+              </p>
 
-              <div class="grid-2" style="gap: 1rem;">
-                <div class="form-group">
-                  <label for="phone">Phone Number *</label>
-                  <input type="tel" id="phone" name="phone" class="form-control" required placeholder="(XXX) XXX-XXXX" />
+              <form data-demo-form data-success-msg="Resident application submitted (Demo Mode). Thank you for applying to AmirCola!">
+
+                <!-- 1. Personal Information -->
+                <h3 class="form-section-title">1. Personal Information</h3>
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="legal-name">Resident's Legal Name *</label>
+                    <input type="text" id="legal-name" name="legal_name" class="form-control" required placeholder="First Middle Last" />
+                  </div>
+                  <div class="form-group">
+                    <label for="preferred-name">Nickname / Preferred Name</label>
+                    <input type="text" id="preferred-name" name="preferred_name" class="form-control" placeholder="Optional" />
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label for="email">Email Address</label>
-                  <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" />
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="app-date">Application Date *</label>
+                    <input type="date" id="app-date" name="app_date" class="form-control" required />
+                  </div>
                 </div>
-              </div>
 
-              <div class="grid-2" style="gap: 1rem;">
-                <div class="form-group">
-                  <label for="location">Preferred Location *</label>
-                  <select id="location" name="location" class="form-control" required>
-                    <option value="ellenwood">Ellenwood, GA (Available Now)</option>
-                  </select>
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" required placeholder="(XXX) XXX-XXXX" />
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" />
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label for="move-in">Desired Move-In Date *</label>
-                  <input type="date" id="move-in" name="move_in" class="form-control" required />
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" class="form-control" required placeholder="e.g., Ellenwood" />
+                  </div>
+                  <div class="form-group">
+                    <label for="county">County *</label>
+                    <input type="text" id="county" name="county" class="form-control" required placeholder="e.g., DeKalb or Clayton" />
+                  </div>
                 </div>
-              </div>
 
-              <div class="form-group">
-                <label for="referral">Case Manager / Referral Contact (Optional)</label>
-                <input type="text" id="referral" name="referral" class="form-control" placeholder="Name, agency, or phone number" />
-              </div>
+                <!-- 2. Support Contacts (Mentor/Therapist & Probation Officer) -->
+                <h3 class="form-section-title">2. Support &amp; Supervision Contacts (Optional)</h3>
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="mentor-name">Mentor / Therapist Name</label>
+                    <input type="text" id="mentor-name" name="mentor_name" class="form-control" placeholder="Full Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="mentor-phone">Mentor / Therapist Phone</label>
+                    <input type="tel" id="mentor-phone" name="mentor_phone" class="form-control" placeholder="(XXX) XXX-XXXX" />
+                  </div>
+                </div>
 
-              <div class="form-group">
-                <label for="notes">Additional Information</label>
-                <textarea id="notes" name="notes" rows="4" class="form-control" placeholder="Share any employment status, housing needs, or questions..."></textarea>
-              </div>
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="po-name">Probation / Parole Officer Name</label>
+                    <input type="text" id="po-name" name="po_name" class="form-control" placeholder="Full Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="po-phone">Probation / Parole Officer Phone</label>
+                    <input type="tel" id="po-phone" name="po_phone" class="form-control" placeholder="(XXX) XXX-XXXX" />
+                  </div>
+                </div>
 
-              <button type="submit" class="btn btn-gold" style="width: 100%;">Submit Application</button>
-            </form>
+                <!-- 3. Background & Accountability -->
+                <h3 class="form-section-title">3. Background &amp; Accountability</h3>
+                <div class="form-group">
+                  <label>Have you ever been convicted of a felony? *</label>
+                  <div class="radio-row">
+                    <label class="check-label"><input type="radio" name="felony" value="yes" required /> Yes</label>
+                    <label class="check-label"><input type="radio" name="felony" value="no" required /> No</label>
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="felony-when">If yes, when was the conviction?</label>
+                    <input type="text" id="felony-when" name="felony_when" class="form-control" placeholder="Month / Year" />
+                  </div>
+                  <div class="form-group">
+                    <label for="felony-reason">What was the reason?</label>
+                    <input type="text" id="felony-reason" name="felony_reason" class="form-control" placeholder="Brief description" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="supervision-status">Are you currently on probation or parole? If so, what are the requirements?</label>
+                  <textarea id="supervision-status" name="supervision_status" rows="2" class="form-control" placeholder="List supervision status and any requirements..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="court-dates">Do you have any upcoming court dates or legal obligations?</label>
+                  <input type="text" id="court-dates" name="court_dates" class="form-control" placeholder="Dates or details (or write None)" />
+                </div>
+
+                <div class="form-group">
+                  <label>Do you have a valid ID and necessary documents? (Form 004) *</label>
+                  <div class="radio-row">
+                    <label class="check-label"><input type="radio" name="valid_id" value="drivers_license" required /> Driver's License</label>
+                    <label class="check-label"><input type="radio" name="valid_id" value="state_id" required /> State ID</label>
+                    <label class="check-label"><input type="radio" name="valid_id" value="in_progress" required /> In Progress / Need Assistance</label>
+                  </div>
+                </div>
+
+                <!-- 4. Stability, Substance Use & Expectations -->
+                <h3 class="form-section-title">4. Stability, Recovery &amp; House Expectations</h3>
+                <div class="form-group">
+                  <label for="employment">Are you currently employed or actively seeking work? *</label>
+                  <input type="text" id="employment" name="employment" class="form-control" required placeholder="Employer name or job search status" />
+                </div>
+
+                <div class="form-group">
+                  <label for="typical-day">What does a typical day look like for you right now?</label>
+                  <textarea id="typical-day" name="typical_day" rows="2" class="form-control" placeholder="Briefly describe your daily routine..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="support-system">Do you have a support system (family, mentor, case manager)?</label>
+                  <input type="text" id="support-system" name="support_system" class="form-control" placeholder="Who supports you?" />
+                </div>
+
+                <div class="form-group">
+                  <label for="substance-history">Do you have any history of substance use? If so, are you currently in recovery or a program?</label>
+                  <textarea id="substance-history" name="substance_history" rows="2" class="form-control" placeholder="Optional details regarding recovery or program participation..."></textarea>
+                </div>
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label>Willing to follow a zero-tolerance / substance-free policy? *</label>
+                    <div class="radio-row">
+                      <label class="check-label"><input type="radio" name="substance_free" value="yes" required /> Yes</label>
+                      <label class="check-label"><input type="radio" name="substance_free" value="no" required /> No</label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Comfortable following curfews, chores &amp; house rules? *</label>
+                    <div class="radio-row">
+                      <label class="check-label"><input type="radio" name="house_rules" value="yes" required /> Yes</label>
+                      <label class="check-label"><input type="radio" name="house_rules" value="no" required /> No</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="shared-housing">Have you lived in shared or structured housing before? How do you handle conflict?</label>
+                  <textarea id="shared-housing" name="shared_housing" rows="2" class="form-control" placeholder="Share your experience and conflict resolution approach..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="safety-compatibility">Is there anything in your background that could impact the safety of others in the home?</label>
+                  <input type="text" id="safety-compatibility" name="safety_compatibility" class="form-control" placeholder="None, or brief explanation" />
+                </div>
+
+                <!-- 5. Goals & Financial Readiness -->
+                <h3 class="form-section-title">5. Goals &amp; Financial Responsibility</h3>
+                <div class="form-group">
+                  <label for="goals">Goals During Stay / What does "a second chance" look like to you?</label>
+                  <textarea id="goals" name="goals" rows="3" class="form-control" placeholder="Share how this housing program can help you move forward..."></textarea>
+                </div>
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label>Do you have a source of income for program fees? *</label>
+                    <div class="radio-row">
+                      <label class="check-label"><input type="radio" name="income_source" value="yes" required /> Yes</label>
+                      <label class="check-label"><input type="radio" name="income_source" value="no" required /> No / Seeking</label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Able to commit to paying on time? *</label>
+                    <div class="radio-row">
+                      <label class="check-label"><input type="radio" name="pay_on_time" value="yes" required /> Yes</label>
+                      <label class="check-label"><input type="radio" name="pay_on_time" value="no" required /> Need Discussion</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. Emergency Contact Authorization (Form 002) -->
+                <h3 class="form-section-title">6. Emergency Contact Authorization (Form 002)</h3>
+                <div class="grid-3" style="gap: 0.75rem;">
+                  <div class="form-group">
+                    <label for="ec1-name">Primary Contact *</label>
+                    <input type="text" id="ec1-name" name="ec1_name" class="form-control" required placeholder="Full Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ec1-rel">Relationship *</label>
+                    <input type="text" id="ec1-rel" name="ec1_rel" class="form-control" required placeholder="e.g., Mother" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ec1-phone">Phone *</label>
+                    <input type="tel" id="ec1-phone" name="ec1_phone" class="form-control" required placeholder="(XXX) XXX-XXXX" />
+                  </div>
+                </div>
+
+                <div class="grid-3" style="gap: 0.75rem;">
+                  <div class="form-group">
+                    <label for="ec2-name">Secondary Contact</label>
+                    <input type="text" id="ec2-name" name="ec2_name" class="form-control" placeholder="Full Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ec2-rel">Relationship</label>
+                    <input type="text" id="ec2-rel" name="ec2_rel" class="form-control" placeholder="Optional" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ec2-phone">Phone</label>
+                    <input type="tel" id="ec2-phone" name="ec2_phone" class="form-control" placeholder="(XXX) XXX-XXXX" />
+                  </div>
+                </div>
+
+                <!-- 7. Background Check Acknowledgment (Form 003) & Signatures -->
+                <h3 class="form-section-title">7. Acknowledgments &amp; Electronic Signature</h3>
+                <div class="consent-box">
+                  <label class="check-label" style="margin-bottom: 0.65rem; display: flex;">
+                    <input type="checkbox" required />
+                    <span>I authorize AmirCola New Beginnings to contact my emergency contacts and release necessary information for safety purposes.</span>
+                  </label>
+                  <label class="check-label" style="margin-bottom: 0.65rem; display: flex;">
+                    <input type="checkbox" required />
+                    <span>I consent to a criminal background check for the safety of all residents. (Form 003)</span>
+                  </label>
+                  <label class="check-label" style="display: flex;">
+                    <input type="checkbox" required />
+                    <span>I confirm I have provided accurate information regarding any prior convictions.</span>
+                  </label>
+                </div>
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="signature">Typed Legal Name (Electronic Signature) *</label>
+                    <input type="text" id="signature" name="signature" class="form-control" required placeholder="Type your full legal name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="about-you">Anything else you'd like us to know?</label>
+                    <input type="text" id="about-you" name="about_you" class="form-control" placeholder="Optional note" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">Submit Resident Application</button>
+              </form>
+            </div>
+
+            <!-- TAB 2: Case Manager / Referral Information Sheet (Form 008) -->
+            <div id="referral-form" class="app-tab-panel" role="tabpanel">
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                For case managers, probation/parole officers, hospitals, and partner agencies referring a prospective resident to AmirCola New Beginnings Second Chance, LLC.
+              </p>
+
+              <form data-demo-form data-success-msg="Referral submitted (Demo Mode). Our team will contact the referring agency promptly.">
+                <h3 class="form-section-title">Referral Information Sheet (Form 008)</h3>
+
+                <div class="form-group">
+                  <label for="ref-agency">Referring Agency / Person *</label>
+                  <input type="text" id="ref-agency" name="ref_agency" class="form-control" required placeholder="Agency name and contact person" />
+                </div>
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="ref-phone">Agency Phone *</label>
+                    <input type="tel" id="ref-phone" name="ref_phone" class="form-control" required placeholder="(XXX) XXX-XXXX" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ref-email">Agency Email *</label>
+                    <input type="email" id="ref-email" name="ref_email" class="form-control" required placeholder="contact@agency.org" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Resident Referred For (Check all that apply): *</label>
+                  <div class="checkbox-grid">
+                    <label class="check-label"><input type="checkbox" name="track" value="independent_living" /> Independent Living</label>
+                    <label class="check-label"><input type="checkbox" name="track" value="sober_living" /> Sober Living</label>
+                    <label class="check-label"><input type="checkbox" name="track" value="senior_housing" /> Senior Housing</label>
+                    <label class="check-label"><input type="checkbox" name="track" value="reentry" /> Reentry</label>
+                    <label class="check-label"><input type="checkbox" name="track" value="veterans" /> Veterans</label>
+                    <label class="check-label"><input type="checkbox" name="track" value="foster_care" /> Age Out Foster Care</label>
+                    <label class="check-label"><input type="checkbox" name="track" value="other" /> Other</label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="ref-notes">Case Notes / Recommendations</label>
+                  <textarea id="ref-notes" name="ref_notes" rows="4" class="form-control" placeholder="Include relevant background, target move-in timeframe, funding/voucher info, or special needs..."></textarea>
+                </div>
+
+                <div class="grid-2" style="gap: 1rem;">
+                  <div class="form-group">
+                    <label for="ref-sig">Referral Staff Signature (Typed Name) *</label>
+                    <input type="text" id="ref-sig" name="ref_sig" class="form-control" required placeholder="Full Name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="ref-date">Date *</label>
+                    <input type="date" id="ref-date" name="ref_date" class="form-control" required />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">Submit Agency Referral</button>
+              </form>
+            </div>
           </div>
 
-          <!-- Sidebar: PDF Download & Steps -->
+          <!-- Right Column: PDF Packet Downloads & Next Steps -->
           <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <div class="info-panel" style="border-color: rgba(245, 184, 0, 0.55);">
-              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--navy); margin-bottom: 0.5rem;">Prefer a PDF Form?</h3>
-              <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.95rem;">
-                Place your PDF inside the <code>docs/</code> folder as <code>amircola-application.pdf</code> and link it right here for applicants and case managers to download or print.
-              </p>
-              <a href="docs/amircola-application.pdf" class="btn btn-outline-navy" download>Download PDF Application</a>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--navy); margin-bottom: 0.35rem;">Printable PDF Packet</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">Download individual forms to complete by hand or review before move-in.</p>
+
+              <ul class="pdf-list">
+                <li>
+                  <a href="docs/001-residential-profile-sheet.pdf" class="pdf-link" download>
+                    <span>001 Residential Profile Sheet</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/002-emergency-contact-form.pdf" class="pdf-link" download>
+                    <span>002 Emergency Contact Authorization</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/003-background-acknowledgment.pdf" class="pdf-link" download>
+                    <span>003 Background Acknowledgment</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/004-id-income-verification.pdf" class="pdf-link" download>
+                    <span>004 ID &amp; Income Verification</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/005-community-guidelines.pdf" class="pdf-link" download>
+                    <span>005 Community Guidelines</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/006-membership-agreement.pdf" class="pdf-link" download>
+                    <span>006 Membership Agreement</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/007-payment-agreement.pdf" class="pdf-link" download>
+                    <span>007 Payment Agreement Form</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="docs/008-referral-information-sheet.pdf" class="pdf-link" download>
+                    <span>008 Referral Information Sheet</span>
+                    <span class="pdf-badge">PDF</span>
+                  </a>
+                </li>
+              </ul>
             </div>
 
             <div class="info-panel">
-              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--navy); margin-bottom: 0.5rem;">What Happens Next?</h3>
-              <ul class="check-list">
-                <li><strong>1. Review:</strong> Our team reviews submitted applications promptly.</li>
-                <li><strong>2. Interview:</strong> A brief phone or in-person screening is scheduled.</li>
-                <li><strong>3. Placement:</strong> Review house guidelines, payment details, and move-in date.</li>
+              <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--navy); margin-bottom: 0.5rem;">Program Fee Overview</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.75rem;">From the Membership Agreement (Form 006):</p>
+              <ul class="check-list" style="margin-top: 0;">
+                <li><strong>Shared Room:</strong> $800.00 / month</li>
+                <li><strong>Utilities:</strong> $50.00 / month</li>
+                <li><strong>Admin Fee:</strong> $350.00 (move-in)</li>
+                <li><strong>Schedule:</strong> Weekly, bi-weekly, or monthly</li>
+                <li><strong>Due Date:</strong> 1st of the month by 5:00 PM</li>
               </ul>
+              <a href="portal.html#payments" class="btn btn-outline-navy btn-sm" style="width: 100%; margin-top: 1rem;">View Payment Methods &amp; Discounts</a>
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -176,5 +662,21 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // Lightweight tab switcher for Resident Application vs. Case Manager Referral
+    document.querySelectorAll('.app-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.app-tab-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.app-tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
