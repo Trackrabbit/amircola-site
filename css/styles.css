@@ -268,8 +268,8 @@ a {
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(110deg, var(--navy) 45%, rgba(17, 24, 39, 0.72) 100%),
-              url('../images/hero-house.jpeg') center/cover no-repeat;
+  background: linear-gradient(110deg, var(--navy) 35%, rgba(17, 24, 39, 0.45) 100%),
+              url('../images/hero-house.jpg') center/cover no-repeat;
   background-color: var(--navy);
   color: var(--white);
   padding: 5.5rem 0;
